@@ -33,7 +33,7 @@
 仓库内已包含完整的 `viewer/` 目录（含 `campus.glb`、`three.module.js` 与 Draco 解码器），只需 Python 3 即可启动：
 
 ```bash
-git clone https://github.com/wzx20060910/gdu-ucity-blender.git
+git clone https://github.com/WZX73938-maker/gdu-ucity-blender.git
 cd gdu-ucity-blender
 python viewer/serve.py
 ```
@@ -54,7 +54,7 @@ Windows 用户也可直接双击 **`启动Web查看器.bat`**。
 
 ### 方式二：在 Blender 3.6 LTS 中打开完整 `.blend` 场景并第一人称漫游
 
-由于 **`gdu_ucity_phase1.blend`（约 121.5 MB）** 超过 GitHub 单文件 100 MB 限制，完整场景文件已托管在 **[GitHub Releases（v1.0.0）](https://github.com/wzx20060910/gdu-ucity-blender/releases/latest)**。
+由于 **`gdu_ucity_phase1.blend`（约 121.5 MB）** 超过 GitHub 单文件 100 MB 限制，完整场景文件已托管在 **[GitHub Releases（v1.0.0）](https://github.com/WZX73938-maker/gdu-ucity-blender/releases/latest)**。
 
 1. 下载并安装 **[Blender 3.6 LTS](https://www.blender.org/download/lts/3-6/)**（便携版解压至 `tools/blender-3.6.23-windows-x64/` 即可兼容根目录 `.bat` 脚本）。
 2. 从本仓库 **Releases** 下载 `gdu_ucity_phase1.blend`，放在项目根目录。
@@ -127,5 +127,5 @@ gdu-ucity-blender/
 - 校园基础矢量与周边建筑轮廓参考 **OpenStreetMap** 数据（© OpenStreetMap contributors, ODbL）。
 - 规划平面参考资料来源于公开批后公布图（仅用于个人学习与非商业三维可视化演示）。
 - 本项目构建脚本与 Web 查看器代码：
-  - 作者：**wzx20060910**（<wzx73938@gmail.com>）
+  - 作者：**WZX73938-maker**（<wzx73938@gmail.com>）
   - 许可证：[MIT License](LICENSE)
