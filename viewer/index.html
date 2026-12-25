@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>广东工业大学大学城校区 · Web 自由视角</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d1116;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#f1ece2;user-select:none}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .hud{position:fixed;pointer-events:none;z-index:5}
+  #title{top:18px;left:22px}
+  #title h1{margin:0;font-size:18px;font-weight:600;letter-spacing:1px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  #title p{margin:5px 0 0;font-size:12px;opacity:.82;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  #help{left:22px;bottom:18px;background:rgba(12,16,22,.62);border:1px solid rgba(255,214,150,.22);border-radius:10px;padding:11px 14px;font-size:12px;line-height:1.75;backdrop-filter:blur(6px);max-width:340px}
+  #help b{color:#f6c877;font-weight:600}
+  #speed{right:22px;top:18px;text-align:right;font-size:12px;line-height:1.65;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  #speed strong{color:#f6c877;font-size:15px}
+  #presets{left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;pointer-events:auto;max-width:min(92vw,1000px)}
+  #presets button{cursor:pointer;border:1px solid rgba(255,214,150,.25);background:rgba(12,16,22,.62);color:#efe7d8;font-size:12px;padding:7px 11px;border-radius:8px;backdrop-filter:blur(6px);transition:.15s}
+  #presets button:hover{background:rgba(246,200,119,.18);border-color:rgba(246,200,119,.6)}
+  #presets button kbd{font-family:inherit;color:#f6c877;margin-right:4px}
+  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#1a2330,#0b0e13 70%);z-index:20;transition:opacity .5s}
+  #load h2{font-weight:500;font-size:16px;letter-spacing:2px;margin:0 0 14px;color:#f6d9a8}
+  #bar{width:min(420px,70vw);height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+  #bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#e9b469,#f7dfa8);transition:width .2s}
+  #load small{margin-top:10px;font-size:12px;opacity:.65;min-height:16px}
+  #load.done{opacity:0;pointer-events:none}
+  .hidden{display:none!important}
+  #hint{left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,14,20,.55);border:1px solid rgba(255,214,150,.25);padding:10px 18px;border-radius:999px;font-size:13px;letter-spacing:.5px;pointer-events:none;transition:opacity .4s;z-index:6}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="title" class="hud">
+  <h1>广东工业大学 · 大学城校区 1:1 场景</h1>
+  <p>Web 自由视角 · Three.js r160 · 相机自由飞行（无轨道支点）· GLB 8 MB（Draco）</p>
+</div>
+<div id="speed" class="hud">速度 <strong id="spd">12</strong> m/s<br><span id="fps">-- FPS</span></div>
+<div id="help" class="hud">
+  <b>鼠标</b> 点击画面锁定 → 自由环视（ESC 释放）<br>
+  <b>W A S D</b> 前进/左/后/右 · <b>Shift</b> 加速 · <b>Space / C</b> 升 / 降<br>
+  <b>滚轮</b> 调飞行速度 · <b>R</b> 回南门起步点 · <b>1–9 0</b> 切换预设机位
+</div>
+<div id="presets" class="hud"></div>
+<div id="hint" class="hud">点击画面 → 鼠标自由环视（ESC 释放）</div>
+<div id="load"><h2>正在载入校园场景</h2><div id="bar"><i></i></div><small id="loadtxt">campus.glb</small></div>
+<script>
+  // 诊断: 脚本错误直接显示在载入层（无头截图/排障用）
+  window.addEventListener('error', function (e) {
+    var t = document.getElementById('loadtxt');
+    if (t) t.textContent = 'JS 错误: ' + e.message + (e.filename ? ' @' + e.filename.split('/').pop() + ':' + e.lineno : '');
+  });
+</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

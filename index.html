@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>广工大学城校区 1:1 场景 · 总控面板</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #0f1419; color: #e7e5e3; line-height: 1.7; }
+  .hero { background: linear-gradient(135deg, #1a2634 0%, #3d2f1f 60%, #8a4f28 100%); padding: 48px 24px 36px; text-align: center; }
+  .hero h1 { font-size: 32px; letter-spacing: 2px; }
+  .hero p { color: #d8c8b8; margin-top: 8px; font-size: 15px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  h2 { font-size: 20px; margin: 32px 0 14px; padding-left: 12px; border-left: 4px solid #e8963e; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: #1a222c; border: 1px solid #2c3846; border-radius: 10px; padding: 18px; transition: transform .15s, border-color .15s; }
+  .card:hover { transform: translateY(-3px); border-color: #e8963e; }
+  .card h3 { font-size: 16px; margin-bottom: 6px; color: #f0b166; }
+  .card p { font-size: 13px; color: #9fb0c0; }
+  .btn { display: inline-block; margin-top: 12px; padding: 8px 18px; border-radius: 6px; font-size: 14px;
+         text-decoration: none; color: #fff; background: #b05f1d; cursor: pointer; border: none; font-family: inherit; }
+  .btn:hover { background: #d0762c; }
+  .btn.ghost { background: transparent; border: 1px solid #b05f1d; color: #f0b166; }
+  .warn { background: #2a2317; border: 1px solid #6b5222; border-radius: 10px; padding: 16px 18px; margin: 18px 0; font-size: 14px; }
+  .warn b { color: #f0b166; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+  th, td { border: 1px solid #2c3846; padding: 8px 10px; text-align: left; }
+  th { background: #1a222c; color: #f0b166; }
+  td { background: #141b23; }
+  code { background: #243040; padding: 1px 7px; border-radius: 4px; font-size: 12.5px; color: #9fd2ff; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .gallery figure { background: #1a222c; border-radius: 10px; overflow: hidden; border: 1px solid #2c3846; }
+  .gallery img { width: 100%; display: block; cursor: zoom-in; }
+  .gallery figcaption { padding: 9px 12px; font-size: 12.5px; color: #9fb0c0; }
+  .keys { display: inline-block; background: #243040; border: 1px solid #3a4c60; border-radius: 5px;
+          padding: 2px 10px; margin: 2px; font-size: 13px; font-family: Consolas, monospace; }
+  footer { margin-top: 46px; color: #5e6e7e; font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>广东工业大学 · 大学城校区 1:1 开放世界</h1>
+  <p>Blender 3.6 · Eevee 实时 · 第一人称漫游 &nbsp;|&nbsp; 原点 = 图书馆广场 · 单位 = 米</p>
+</div>
+<div class="wrap">
+
+  <div class="warn">
+    <b>【快速开始】</b>双击项目里的 <code>MENU.bat</code> 打开总控菜单 → 选 <code>1</code> 开始漫游。
+    操作：<span class="keys">W A S D</span> 移动 <span class="keys">Shift</span> 加速
+    <span class="keys">F</span> 切换自由飞行（<span class="keys">Space</span>/<span class="keys">C</span> 升降，可飞到任意角度看模型）
+    <span class="keys">滚轮</span> 调速 <span class="keys">R</span> 回起点
+    <span class="keys">鼠标</span> 转视角 <span class="keys">ESC</span> 退出。
+    起步点 = 南门，面朝北。如双击 <code>.blend</code> 文件无法打开，请在 MENU 里选 <code>7</code> 修复文件关联。
+  </div>
+
+  <h2>快捷入口</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>🎮 第一人称漫游</h3>
+      <p>启动 Blender 并自动进入漫游模式（Eevee 黄昏实时光照）</p>
+      <a class="btn" href="启动漫游.bat">运行 启动漫游.bat</a>
+    </div>
+    <div class="card">
+      <h3>🗺️ 布局调研报告</h3>
+      <p>真实尺寸 / 建筑坐标 / 层数 / 校门 / 路网 / 待核实清单</p>
+      <a class="btn" href="campus_layout.html">打开 campus_layout.html</a>
+    </div>
+    <div class="card">
+      <h3>🎬 参考截图</h3>
+      <p>阶段1 Eevee 渲染（俯视布局图 / 南门 / 图书馆 / 教学区…）</p>
+      <a class="btn ghost" href="ref/phase1_view_topdown.png">打开俯视布局图</a>
+    </div>
+    <div class="card">
+      <h3>🔧 总控菜单</h3>
+      <p>构建场景 / 重出截图 / 修复关联 / 目录导航（控制台菜单）</p>
+      <a class="btn ghost" href="MENU.bat">运行 MENU.bat</a>
+    </div>
+  </div>
+
+  <h2>参考截图（阶段1 基础 + 阶段2 精模 + 阶段3/4 类型化立面 + 阶段5 运动场地 + 阶段6 校园设施）</h2>
+  <div class="gallery">
+    <figure><a href="ref/phase1_view_overview.png"><img src="ref/phase1_view_overview.png" alt="全校区"></a>
+      <figcaption>全校区航拍 — 按校区几何中心取景，北侧宿舍带与西侧体育区全部在画面内</figcaption></figure>
+    <figure><a href="ref/phase1_view_topdown.png"><img src="ref/phase1_view_topdown.png" alt="俯视"></a>
+      <figcaption>正交俯视（北 ↑）— 2159 段路网（含 91.5km 步行/自行车道）与 326 栋楼</figcaption></figure>
+    <figure><a href="ref/phase6_view_south_gate_eye.png"><img src="ref/phase6_view_south_gate_eye.png" alt="南门"></a>
+      <figcaption>南出入口（正校门）— 正交网格顶棚 + 超高立柱 + 门楣金色校名（阶段6 精模）</figcaption></figure>
+    <figure><a href="ref/phase6_view_south_gate_in.png"><img src="ref/phase6_view_south_gate_in.png" alt="门内仰望"></a>
+      <figcaption>顶棚下仰望 — 正交网格梁 + 缓升大阶梯（阶段6）</figcaption></figure>
+    <figure><a href="ref/phase6_view_lamp_axis.png"><img src="ref/phase6_view_lamp_axis.png" alt="路灯"></a>
+      <figcaption>外环西路 — 路灯 898 盏 + 车道标线 + 人行道路缘（阶段6）</figcaption></figure>
+    <figure><a href="ref/phase6_view_fence.png"><img src="ref/phase6_view_fence.png" alt="围墙"></a>
+      <figcaption>校区围墙 — 基座 + 立柱 + 三道横杆，实体可见（阶段6 新增）</figcaption></figure>
+    <figure><a href="ref/phase6_view_facade.png"><img src="ref/phase6_view_facade.png" alt="立面"></a>
+      <figcaption>建筑立面深化 — 石材基座 + 带窗 + 入口雨篷台阶 + 屋面设备（阶段6）</figcaption></figure>
+    <figure><a href="ref/phase6_view_bus.png"><img src="ref/phase6_view_bus.png" alt="公交首末站"></a>
+      <figcaption>公交首末站 — 候车亭 + 站牌 + 车位划线（阶段6）</figcaption></figure>
+    <figure><a href="ref/phase5_view_track_air.png"><img src="ref/phase5_view_track_air.png" alt="田径场"></a>
+      <figcaption>标准 400m 田径场 — 8 分道塑胶跑道 + 足球场标线 + 看台（阶段5）</figcaption></figure>
+    <figure><a href="ref/phase5_view_track_eye.png"><img src="ref/phase5_view_track_eye.png" alt="场内视角"></a>
+      <figcaption>田场内人视 — 场地已被整平，无坡度（阶段5）</figcaption></figure>
+    <figure><a href="ref/phase5_view_sports_all.png"><img src="ref/phase5_view_sports_all.png" alt="体育区全景"></a>
+      <figcaption>体育运动区全景 — 板球场／泳池／球类场地／田径场（阶段5）</figcaption></figure>
+    <figure><a href="ref/phase5_view_cricket.png"><img src="ref/phase5_view_cricket.png" alt="板球场"></a>
+      <figcaption>板球比赛场 — OSM 真实圆形外场 + 中央投球道 + 看台（阶段5）</figcaption></figure>
+    <figure><a href="ref/phase5_view_pool.png"><img src="ref/phase5_view_pool.png" alt="泳池"></a>
+      <figcaption>游泳中心泳池 — 池岸铺装 + 泳道线（阶段5）</figcaption></figure>
+    <figure><a href="ref/phase5_view_basketball.png"><img src="ref/phase5_view_basketball.png" alt="篮球场"></a>
+      <figcaption>室外篮球场 — 丙烯酸硬地 + 三分线／罚球区 + 球架（阶段5）</figcaption></figure>
+    <figure><a href="ref/phase5_check_far.png"><img src="ref/phase5_check_far.png" alt="远景"></a>
+      <figcaption>远景检查 — 16km 远景底板，地平线不再出现"黑洞"（阶段5 修复）</figcaption></figure>
+    <figure><a href="ref/phase1_view_topdown.png"><img src="ref/phase1_view_topdown.png" alt="俯视"></a>
+      <figcaption>俯视布局图 — 对照校核楼栋位置用（北 ↑）</figcaption></figure>
+    <figure><a href="ref/phase1_view_south_gate.png"><img src="ref/phase1_view_south_gate.png" alt="南门"></a>
+      <figcaption>南门视角（起步点，朝北望校前区）</figcaption></figure>
+    <figure><a href="ref/phase1_view_library.png"><img src="ref/phase1_view_library.png" alt="图书馆"></a>
+      <figcaption>图书馆广场（原点）— 褐色方形体量占位</figcaption></figure>
+    <figure><a href="ref/phase1_view_teaching.png"><img src="ref/phase1_view_teaching.png" alt="教学区"></a>
+      <figcaption>教学科研区 — 公共教学楼/学院综合楼占位</figcaption></figure>
+    <figure><a href="ref/phase1_view_sports.png"><img src="ref/phase1_view_sports.png" alt="体育区"></a>
+      <figcaption>体育运动区 — 体育馆/田径场/板球场方向</figcaption></figure>
+    <figure><a href="ref/phase1_view_dorm_east.png"><img src="ref/phase1_view_dorm_east.png" alt="东区宿舍"></a>
+      <figcaption>东区宿舍 — 学生宿舍 1-14# 占位</figcaption></figure>
+    <figure><a href="ref/phase1_view_overview.png"><img src="ref/phase1_view_overview.png" alt="全景"></a>
+      <figcaption>黄昏全景（Eevee：Nishita 天空 + AO + 体积雾）</figcaption></figure>
+    <figure><a href="ref/phase2_view_library_facade.png"><img src="ref/phase2_view_library_facade.png" alt="魔方立面"></a>
+      <figcaption>图书馆「工大魔方」— 凹凸立体外墙 + 金色题字（阶段2 精模）</figcaption></figure>
+    <figure><a href="ref/phase2_view_library_entrance.png"><img src="ref/phase2_view_library_entrance.png" alt="图书馆正门"></a>
+      <figcaption>图书馆正门 — 门洞/雨棚/大台阶/广场铺装（阶段2 精模）</figcaption></figure>
+    <figure><a href="ref/phase2_view_lib_from_lake.png"><img src="ref/phase2_view_lib_from_lake.png" alt="湖畔望图书馆"></a>
+      <figcaption>湖畔望图书馆 — "倚湖而立"（阶段2 精模）</figcaption></figure>
+    <figure><a href="ref/phase2_view_admin.png"><img src="ref/phase2_view_admin.png" alt="行政楼"></a>
+      <figcaption>校行政办公楼 — 浅灰石材+横向带窗（阶段2 精模）</figcaption></figure>
+    <figure><a href="ref/phase1_view_dorm_east.png"><img src="ref/phase1_view_dorm_east.png" alt="东区宿舍"></a>
+      <figcaption>东区宿舍 — 首层架空 + 分区彩色立面（类型化立面）</figcaption></figure>
+    <figure><a href="ref/dem_terrain_check.png"><img src="ref/dem_terrain_check.png" alt="DEM"></a>
+      <figcaption>真实 DEM 高程校验图（AWS Terrarium，与规划图 ±0.000=20.4m 互证）</figcaption></figure>
+  </div>
+
+  <h2>核心数据（1:1 依据）</h2>
+  <table>
+    <tr><th>项</th><th>值</th><th>来源</th></tr>
+    <tr><td>总用地</td><td>1,412,279 ㎡（≈2118 亩），主体约 1500×1200m</td><td>广州市规划局 2024 批后公布</td></tr>
+    <tr><td>原点 (0,0)</td><td>图书馆广场（23.040127°N, 113.389745°E）</td><td>OSM 实测</td></tr>
+    <tr><td>图书馆</td><td>褐色正方形 83×81m · 8 层 · 坐西朝东 · ±0.000=20.4m</td><td>规划图 UNTSGJ-1 + OSM</td></tr>
+    <tr><td>南门（正校门）</td><td>(184, -529)，外环西路侧</td><td>规划图 + OSM 工大广场</td></tr>
+    <tr><td>建筑</td><td><b>259 栋</b>：OSM 53 + 从批后公布总平面图矢量化补齐 206；已剔除非本校 259 栋与重复穿插 63 栋</td><td>OSM + 规划批后公布图矢量化</td></tr>
+    <tr><td>道路</td><td><b>2159 段</b>：车行道 368 + 匝道 14 + 步行/自行车 1791（91.5km）；含人行道/路缘石/车道标线</td><td>OSM（阶段6 补步道网络）</td></tr>
+    <tr><td>高程</td><td>真实 DEM + 13 处场地台面整平（教学区 20.5m；南门 3m 最低）</td><td>AWS Terrarium z15</td></tr>
+    <tr><td>碰撞</td><td>300 栋楼 AABB + 437 段围墙（5 校门留缺口；边界按 OSM relation 重建）</td><td>自动生成</td></tr>
+    <tr><td>运动场地</td><td>400m 田径场 · 2 看台 · 板球场 · 2 泳池 · 8 篮球场 · 2 足球场 · 健身公园</td><td>OSM leisure 实测 + 国际田联标准</td></tr>
+    <tr><td>校园设施</td><td>路灯 898 盏 · 车棚 6 · 公交首末站 · 停车划线 4 处 · 实体围墙 444 段</td><td>阶段6（路灯沿真实路网）</td></tr>
+    <tr><td>正校门（南门）</td><td>84×36m 正交网格顶棚 · 10 根 12.2m 超高立柱 · 巨石校名 · 缓升大阶梯</td><td>阶段6 精模（边界实测 y≈-495）</td></tr>
+    <tr><td>建筑轮廓来源</td><td>批后公布图粉色块(规划建筑/其他建筑)按洋红用地红线配准后矢量化</td><td>gdu_extract_plan.py</td></tr>
+    <tr><td>远景</td><td>16km 远景底板 + 24km 视口裁剪（消除"远处被边界挡住"）</td><td>阶段5</td></tr>
+  </table>
+
+  <h2>漫游操作</h2>
+  <p>
+    <span class="keys">W</span><span class="keys">A</span><span class="keys">S</span><span class="keys">D</span> 移动 ·
+    <span class="keys">Shift</span> 加速 ·
+    <span class="keys">F</span> 切换自由飞行 ·
+    飞行中 <span class="keys">Space</span>/<span class="keys">E</span> 上升 <span class="keys">C</span>/<span class="keys">Q</span> 下降 ·
+    <span class="keys">滚轮</span> 调速 ·
+    <span class="keys">R</span> 回起点 ·
+    <span class="keys">鼠标</span> 转视角 ·
+    <span class="keys">ESC</span> / 右键 退出 ·
+    <span class="keys">F5</span> 重新开始漫游
+  </p>
+  <p style="margin-top:8px; color:#9fb0c0; font-size:13.5px;">
+    视高 1.7 米；行走时建筑与围墙有碰撞体、不会穿墙，自动贴合真实地形；
+    按 <b>F</b> 切到自由飞行后无视地面与碰撞，可以飞到任意角度俯瞰整个校区。
+  </p>
+
+  <footer>
+    广东工业大学大学城校区 1:1 开放世界项目 · 阶段 1–6 完成（地形/路网/建筑/绿化/运动场地/校园设施） · 数据源：OSM / 广州市规划局 2024 批后公布 / AWS Terrarium DEM
+  </footer>
+</div>
+</body>
+</html>

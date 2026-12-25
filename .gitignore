@@ -1,0 +1,14 @@
+# Blender portable runtime (download Blender 3.6 LTS separately)
+tools/
+# Local backups and large binary scene file (hosted in GitHub Releases)
+archive/
+*.blend
+*.blend1
+*.blend2
+# Internal workspace / cache
+.workbuddy/
+**/__pycache__/
+*.pyc
+logs/*.log
+.DS_Store
+Thumbs.db

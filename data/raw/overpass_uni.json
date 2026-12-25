@@ -1,0 +1,307 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-09-30T11:07:12Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 540278011,
+  "center": {
+    "lat": 23.0191821,
+    "lon": 113.4098020
+  },
+  "tags": {
+    "addr:city": "广州市",
+    "addr:district": "番禺区",
+    "addr:housenumber": "855",
+    "addr:province": "广东省",
+    "addr:street": "兴业大道东",
+    "amenity": "university",
+    "education": "university",
+    "internet_access": "yes",
+    "internet_access:fee": "yes",
+    "name": "暨南大学(番禺校区)",
+    "name:en": "Jinan University (Panyu Campus)",
+    "name:zh": "暨南大学(番禺校区)",
+    "name:zh-Hans": "暨南大学(番禺校区)",
+    "website": "https://www.jnu.edu.cn/"
+  }
+},
+{
+  "type": "way",
+  "id": 540356086,
+  "center": {
+    "lat": 23.0481652,
+    "lon": 113.4203571
+  },
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "广州医科大学(番禺校区)",
+    "name:en": "Guangzhou Medical University (Panyu Campus)",
+    "name:zh": "广州医科大学(番禺校区)",
+    "name:zh-Hans": "广州医科大学(番禺校区)",
+    "name:zh-Hant": "廣州醫科大學(番禺校區)"
+  }
+},
+{
+  "type": "relation",
+  "id": 13900183,
+  "center": {
+    "lat": 23.0665834,
+    "lon": 113.3929313
+  },
+  "tags": {
+    "addr:city": "广州市",
+    "addr:district": "番禺区",
+    "addr:housenumber": "178",
+    "addr:postcode": "510006",
+    "addr:province": "广东省",
+    "addr:street": "大学城外环东路",
+    "amenity": "university",
+    "check_date": "2025-02-27",
+    "education": "university",
+    "name": "广东外语外贸大学(大学城校区)",
+    "name:en": "Guangdong University of Foreign Studies (HEMC Campus)",
+    "name:zh": "广东外语外贸大学(大学城校区)",
+    "name:zh-Hans": "广东外语外贸大学(大学城校区)",
+    "name:zh-Hant": "廣東外語外貿大學(大學城校區)",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 13970366,
+  "center": {
+    "lat": 23.0672985,
+    "lon": 113.3849604
+  },
+  "tags": {
+    "addr:city": "广州市",
+    "addr:district": "番禺区",
+    "addr:housenumber": "132",
+    "addr:postcode": "510006",
+    "addr:province": "广东省",
+    "addr:street": "大学城外环东路",
+    "alt_name": "中山大学",
+    "alt_name:en": "Sun Yat-sen University",
+    "alt_name:zh": "中山大学",
+    "alt_name:zh-Hant": "中山大學",
+    "amenity": "university",
+    "check_date": "2025-02-27",
+    "education": "university",
+    "name": "中山大学(广州校区东校园)",
+    "name:en": "Sun Yat-sen University (Guangzhou East Campus)",
+    "name:zh": "中山大学(广州校区东校园)",
+    "name:zh-Hans": "中山大学(广州校区东校园)",
+    "name:zh-Hant": "中山大學(廣州校區東校園)",
+    "opening_hours": "24/7",
+    "operator": "中山大学",
+    "operator:type": "public",
+    "short_name": "中大东校",
+    "short_name:en": "SYSU East",
+    "short_name:zh": "中大东校",
+    "short_name:zh-Hant": "中大東校",
+    "source": "https://www.sysu.edu.cn/sysuen/Campus_Life/Visit_SYSU.htm",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 13970368,
+  "center": {
+    "lat": 23.0552930,
+    "lon": 113.3748452
+  },
+  "tags": {
+    "addr:city": "广州市",
+    "addr:district": "番禺区",
+    "addr:housenumber": "378",
+    "addr:postcode": "510006",
+    "addr:province": "广东省",
+    "addr:street": "大学城外环西路",
+    "amenity": "university",
+    "check_date": "2025-04-16",
+    "education": "university",
+    "internet_access": "wlan",
+    "isced:level": "6;7;8",
+    "name": "华南师范大学(广州校区大学城校园)",
+    "name:en": "South China Normal University (Guangzhou HEMC Campus)",
+    "name:zh": "华南师范大学(广州校区大学城校园)",
+    "name:zh-Hans": "华南师范大学(广州校区大学城校园)",
+    "operator": "华南师范大学",
+    "operator:type": "public",
+    "type": "multipolygon",
+    "website": "https://www.scnu.edu.cn/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 13970405,
+  "center": {
+    "lat": 23.0446622,
+    "lon": 113.3671983
+  },
+  "tags": {
+    "addr:city": "广州市",
+    "addr:district": "番禺区",
+    "addr:housenumber": "230",
+    "addr:postcode": "510006",
+    "addr:province": "广东省",
+    "addr:street": "大学城外环西路",
+    "amenity": "university",
+    "check_date": "2025-02-28",
+    "education": "university",
+    "email": "webmaster@gzhu.edu.cn",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "isced:level": "6;7;8",
+    "name": "广州大学(大学城校区)",
+    "name:en": "Guangzhou University (HEMC Campus)",
+    "name:zh": "广州大学(大学城校区)",
+    "name:zh-Hans": "广州大学(大学城校区)",
+    "name:zh-Hant": "廣州大學(大學城校區)",
+    "opening_hours": "24/7",
+    "operator": "广州大学",
+    "operator:type": "public",
+    "payment:cards": "no",
+    "payment:credit_cards": "no",
+    "payment:debit_cards": "no",
+    "religion": "no",
+    "source": "local knowledge;survey",
+    "type": "multipolygon",
+    "website": "https://gzhu.edu.cn",
+    "wheelchair": "yes",
+    "wikidata": "Q5613747",
+    "wikipedia": "zh:广州大学"
+  }
+},
+{
+  "type": "relation",
+  "id": 13970406,
+  "center": {
+    "lat": 23.0414303,
+    "lon": 113.3772347
+  },
+  "tags": {
+    "addr:housenumber": "168",
+    "addr:postcode": "510006",
+    "addr:street": "大学城外环西路",
+    "amenity": "university",
+    "check_date": "2025-02-27",
+    "education": "university",
+    "name": "广州美术学院(大学城校区)",
+    "name:en": "Guangzhou Academy of Fine Arts (HEMC Campus)",
+    "name:zh": "广州美术学院(大学城校区)",
+    "name:zh-Hans": "广州美术学院(大学城校区)",
+    "name:zh-Hant": "廣州美術學院(大學城校區)",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 13970407,
+  "center": {
+    "lat": 23.0417149,
+    "lon": 113.3878194
+  },
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:postcode": "510006",
+    "addr:street": "大学城外环西路",
+    "amenity": "university",
+    "check_date": "2025-02-27",
+    "education": "university",
+    "isced:level": "6",
+    "name": "广东工业大学(大学城校区)",
+    "name:en": "Guangdong University of Technology (HEMC Campus)",
+    "name:zh": "广东工业大学(大学城校区)",
+    "name:zh-Hans": "广东工业大学(大学城校区)",
+    "name:zh-Hant": "廣東工業大學(大學城校區)",
+    "opening_hours": "24/7",
+    "short_name": "广工",
+    "type": "multipolygon",
+    "wikidata": "Q716822"
+  }
+},
+{
+  "type": "relation",
+  "id": 13970408,
+  "center": {
+    "lat": 23.0500563,
+    "lon": 113.3998320
+  },
+  "tags": {
+    "addr:city": "广州市",
+    "addr:district": "番禺区",
+    "addr:housenumber": "382",
+    "addr:postcode": "510006",
+    "addr:province": "广东省",
+    "addr:street": "大学城外环东路",
+    "amenity": "university",
+    "check_date": "2025-02-27",
+    "education": "university",
+    "name": "华南理工大学(大学城校区)",
+    "name:en": "South China University of Technology (HEMC Campus)",
+    "name:zh": "华南理工大学(大学城校区)",
+    "type": "multipolygon",
+    "wikidata": "Q62006064",
+    "wikipedia": "zh:华南理工大学大学城校区"
+  }
+},
+{
+  "type": "relation",
+  "id": 13970409,
+  "center": {
+    "lat": 23.0606614,
+    "lon": 113.3984044
+  },
+  "tags": {
+    "addr:city": "广州市",
+    "addr:district": "番禺区",
+    "addr:housenumber": "232",
+    "addr:postcode": "510006",
+    "addr:province": "广东省",
+    "addr:street": "大学城外环东路",
+    "amenity": "university",
+    "check_date": "2025-02-27",
+    "education": "university",
+    "name": "广州中医药大学(大学城校区)",
+    "name:en": "Guangzhou University of Chinese Medicine (HEMC Campus)",
+    "name:zh": "广州中医药大学(大学城校区)",
+    "name:zh-Hans": "广州中医药大学(大学城校区)",
+    "name:zh-Hant": "廣州中醫藥大學(大學城校區)",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 17909943,
+  "center": {
+    "lat": 23.0579785,
+    "lon": 113.4012834
+  },
+  "tags": {
+    "addr:city": "广州市",
+    "addr:district": "番禺区",
+    "addr:housenumber": "280",
+    "addr:postcode": "510006",
+    "addr:province": "广东省",
+    "addr:street": "大学城外环东路",
+    "amenity": "university",
+    "check_date": "2025-02-27",
+    "education": "university",
+    "name": "广东药科大学(广州校区大学城校园)",
+    "name:en": "Guangdong Pharmaceutical University (Guangzhou HEMC Campus)",
+    "name:zh": "广东药科大学(广州校区大学城校园)",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

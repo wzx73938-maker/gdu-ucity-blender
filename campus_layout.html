@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>广工大学城校区 · 布局调研报告（1:1 依据）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f4f1ec; color: #2a2a2a; line-height: 1.85; }
+  .top { background: #233242; color: #f0e6d8; padding: 36px 20px 28px; }
+  .top h1 { font-size: 26px; letter-spacing: 1px; }
+  .top p { color: #b8c6d4; margin-top: 6px; font-size: 14px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 26px 20px 70px; }
+  h2 { font-size: 20px; margin: 34px 0 12px; padding-left: 12px; border-left: 4px solid #c07830; color: #33465c; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #4a5c70; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0; background: #fff; }
+  th, td { border: 1px solid #d5cec4; padding: 7px 10px; text-align: left; }
+  th { background: #e9e2d6; color: #5a4630; white-space: nowrap; }
+  tr:nth-child(even) td { background: #faf7f2; }
+  code { background: #e8e2d8; padding: 1px 6px; border-radius: 4px; font-size: 12.5px; }
+  .note { background: #fff8ec; border: 1px solid #e0c890; border-radius: 8px; padding: 13px 16px; margin: 14px 0; font-size: 13.5px; }
+  .note b { color: #a05c14; }
+  .imgbox { margin: 14px 0; }
+  .imgbox img { max-width: 100%; border: 1px solid #cfc8bc; border-radius: 8px; display: block; }
+  .imgbox .cap { font-size: 12.5px; color: #7a7268; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .tag { display: inline-block; background: #d9e4ee; color: #2c4660; border-radius: 4px; padding: 0 8px; font-size: 12px; margin-right: 4px; }
+  .tag.warn { background: #f3ddc2; color: #8a5214; }
+  .back { display: inline-block; margin-top: 8px; color: #2c4660; }
+  footer { margin-top: 50px; padding-top: 16px; border-top: 1px solid #d5cec4; color: #8a8278; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>广东工业大学大学城校区 — 真实布局调研报告</h1>
+  <p>1:1 还原依据 · 阶段1 交付 · 供审阅「布局对不对」 · <a class="back" href="index.html" style="color:#f0b166">← 返回总控面板</a></p>
+</div>
+<div class="wrap">
+
+<div class="note">
+  <b>数据来源：</b>①广州市规划和自然资源局《广东工业大学大学城校区建筑工程设计方案》批后公布（2024-10-08，穗规划资源业务函〔2024〕12552号）
+  ②OpenStreetMap 实测建筑轮廓/路网（relation 13970407，check_date 2025-02-27）
+  ③AWS Terrarium 真实 DEM 高程（z15）④广工官网/图书馆官网/校史资料。
+  原始资料：<code>ref/校园规划总平面_已解锁.pdf</code>、<code>ref/dem_terrain_check.png</code>、<code>data/</code>。
+</div>
+
+<h2>1. 坐标系约定（全项目统一）</h2>
+<table>
+  <tr><th>项</th><th>值</th></tr>
+  <tr><td>原点 (0,0)</td><td><b>图书馆广场</b>（建模锚点=图书馆中心，WGS84 23.040127°N, 113.389745°E）</td></tr>
+  <tr><td>轴向</td><td>X = 东（米），Y = 北（米），Z = 上（米）</td></tr>
+  <tr><td>高程基准</td><td>图书馆/教学区室内地面 ±0.000 ≈ 绝对高程 <b>20.400m</b>（规划图注记）；与 DEM 实测教学区 20.5m 吻合</td></tr>
+  <tr><td>真实经纬范围</td><td>23.03545–23.04798°N, 113.37781–113.39783°E</td></tr>
+</table>
+
+<h2>2. 校区总体规模（官方指标）</h2>
+<table>
+  <tr><th>指标</th><th>数值</th><th>来源</th></tr>
+  <tr><td>总用地面积</td><td><b>1,412,279 ㎡（≈141.2 公顷 ≈2118 亩）</b></td><td>2024 规划批后公布</td></tr>
+  <tr><td>计容建筑面积</td><td>1,095,552 ㎡</td><td>同上</td></tr>
+  <tr><td>绿地率 / 建筑密度</td><td>41.6% / 25.3%</td><td>同上</td></tr>
+  <tr><td>地块外包尺寸</td><td>约 <b>2050m × 1386m</b>（含飞地；主体约 1500×1200m）</td><td>OSM 边界实测</td></tr>
+  <tr><td>地址</td><td>广州市番禺区小谷围街道广州大学城<b>外环西路100号</b>，邮编 510006</td><td>官方</td></tr>
+  <tr><td>建筑朝向</td><td>全部<b>东西走向</b>布置；校门广场位于校区最低端</td><td>景观分析 + DEM 互证</td></tr>
+</table>
+<div class="note">校区被 <b>大学城中环西路</b> 斜穿分割：中环路以南 = 教学+体育+校前区（主体）；中环路以北 = 东西两片宿舍生活区。"一比一"时校区呈多块拼图是真实格局。</div>
+
+<h2>3. 真实高程（DEM 实测，2026-09 更新）</h2>
+<table>
+  <tr><th>点位</th><th>坐标 (X,Y)</th><th>绝对高程</th><th>相对图书馆</th><th>特征</th></tr>
+  <tr><td>图书馆（原点）</td><td>(0, 0)</td><td>14.4 m</td><td>±0</td><td>园林台地</td></tr>
+  <tr><td>基础实验中心（教学区东）</td><td>(439, -15)</td><td>20.6 m</td><td>+6.1 m</td><td><b>全校最高台地</b>，=规划 ±0.000 基准</td></tr>
+  <tr><td>公共教学楼中楼</td><td>(167, 208)</td><td>13.1 m</td><td>−1.3 m</td><td>阶梯状过渡</td></tr>
+  <tr><td>南门（正校门）</td><td>(184, -529)</td><td>3.1 m</td><td>−11.3 m</td><td><b>全校最低入口</b>（"校门广场最低端"✓）</td></tr>
+  <tr><td>多功能体育馆</td><td>(-599, 325)</td><td>3.2 m</td><td>−11.2 m</td><td>体育盆地</td></tr>
+  <tr><td>标准田径场</td><td>(-425, 259)</td><td>3.8 m</td><td>−10.6 m</td><td>体育盆地（跑道区平坦）</td></tr>
+  <tr><td>板球比赛场</td><td>(-967, 137)</td><td>2.6 m</td><td>−11.9 m</td><td>体育盆地</td></tr>
+  <tr><td>东区宿舍</td><td>(-30, 500)</td><td>13.9 m</td><td>−0.5 m</td><td>北坡</td></tr>
+</table>
+<div class="note"><b>结论：</b>真实地形为「<b>东高西低</b>、南门最低」——教学区台地 20m+，体育区为 2-4m 低盆地（田径场/板球场天然落在平坦低地），与景观分析"教学楼东高西低、地势呈阶梯状"一致。场景已用真实 DEM 烘焙。</div>
+<div class="imgbox">
+  <img src="ref/dem_terrain_check.png" alt="DEM 高程">
+  <div class="cap">真实 DEM 高程图（AWS Terrarium z15，含等高线；★=图书馆 ▲=南门）</div>
+</div>
+
+<h2>4. 功能分区</h2>
+<div class="imgbox">
+  <img src="ref/phase1_view_topdown.png" alt="俯视布局">
+  <div class="cap">场景俯视（北↑）— 灰=路网，彩色块=建筑占位（褐=图书馆 教学=灰绿 宿舍=砖红 体育=银灰），蓝=真实水体</div>
+</div>
+<table>
+  <tr><th>分区</th><th>范围（本地坐标）</th><th>内容</th></tr>
+  <tr><td>校前区（南）</td><td>Y ≈ −530…−270</td><td>南出入口、工大广场、校行政办公楼、会议中心（大讲堂）、综合楼、景观湖</td></tr>
+  <tr><td>图书馆区（中）</td><td>原点一带</td><td>图书馆（8F 褐色方形）、图书馆广场、滨湖景观</td></tr>
+  <tr><td>教学科研区（东）</td><td>X ≈ 20…650</td><td>公共教学楼东/中/西楼、基础+专业实验中心、6 栋学院综合楼、科创实训楼、新科技大楼（11F）</td></tr>
+  <tr><td>体育运动区（西南）</td><td>X ≈ −1050…−150</td><td>多功能体育馆、标准田径场、游泳中心、板球比赛场、篮球/排球/网球场</td></tr>
+  <tr><td>西区宿舍（西北）</td><td>X ≈ −1300…−600, Y ≈ +430…+830</td><td>研究生宿舍 10-16#、本科生宿舍 1-9#、博士后宿舍、研究生/本科生食堂</td></tr>
+  <tr><td>东区宿舍（东北）</td><td>X ≈ −370…+300, Y ≈ +430…+800</td><td>学生宿舍 1-14#（东区一~十四栋）、一饭/二饭、东区服务中心、教师公寓</td></tr>
+</table>
+
+<h2>5. 主要建筑一览（坐标 = 建筑中心，米）</h2>
+<div class="note"><b>层列说明：</b>规划图标注优先，OSM 次之；高度 = 层×3.5m 估算占位。标注 <span class="tag warn">待核实</span> 者阶段2-5 逐栋对照街景/卫星图精修。</div>
+
+<h3>5.1 校前区</h3>
+<table>
+  <tr><th>建筑</th><th>坐标</th><th>层</th><th>外形特征</th></tr>
+  <tr><td><b>南出入口（正校门）</b></td><td>(184, -529)</td><td>—</td><td>超大灰空间+超高立柱+正交网格顶棚，缓升大阶梯，巨石校名</td></tr>
+  <tr><td>工大广场</td><td>(228, -444)</td><td>—</td><td>校门广场铺地、景观柱、榕树</td></tr>
+  <tr><td><b>校行政办公楼</b></td><td>(122, -369)</td><td>6F</td><td>BGGJ-1；横向板楼（OSM 误标在西区，已修正）</td></tr>
+  <tr><td>会议中心（大讲堂）</td><td>(254, -369)</td><td>4F</td><td>62×44m，含报告厅 (275,-404)</td></tr>
+  <tr><td>综合楼</td><td>(90, -282)</td><td>6F</td><td>JXGJ-1</td></tr>
+  <tr><td>行政楼综合楼教工餐厅</td><td>(31, -338)</td><td>2F</td><td><span class="tag warn">待核实</span></td></tr>
+</table>
+
+<h3>5.2 图书馆区</h3>
+<table>
+  <tr><th>建筑</th><th>坐标</th><th>层</th><th>外形特征</th></tr>
+  <tr><td><b>图书馆</b></td><td>(0, 0)</td><td><b>8F</b></td><td><b>褐色正方形 83×81m</b>，坐西朝东，建于园林山坡；正面(东)为图书馆广场；负1层演播厅</td></tr>
+  <tr><td>景观湖（广工湖）</td><td>图书馆南—行政楼西北带状</td><td>—</td><td>OSM 实测 6 块水体；湖面高程按 DEM 自动贴合</td></tr>
+</table>
+
+<h3>5.3 教学科研区</h3>
+<table>
+  <tr><th>建筑</th><th>坐标</th><th>层</th><th>备注</th></tr>
+  <tr><td>公共教学楼西楼</td><td>(28, 180) 附近</td><td>3-4F</td><td>东西走向狭长板楼，"亚洲最长教学楼"主体西段</td></tr>
+  <tr><td>公共教学楼中楼</td><td>(167, 208) 附近</td><td>1-2F</td><td>含 1-5 号大教室</td></tr>
+  <tr><td>公共教学楼东楼</td><td>(286, 218) 附近</td><td>5F</td><td>东高西低阶梯状</td></tr>
+  <tr><td>基础实验中心北楼</td><td>(439, 29)</td><td>7F</td><td>SYGJ-4</td></tr>
+  <tr><td>基础实验中心南楼</td><td>(443, -59)</td><td>7F</td><td>SYGJ-3；此带即规划 ±0.000=20.4m 基准</td></tr>
+  <tr><td>化工、环境、材料学院综合楼北/南楼</td><td>(251, -31) / (251, -139)</td><td>7F</td><td>JXGJ-5 / JXGJ-4</td></tr>
+  <tr><td>机电、自动化学院综合楼</td><td>(279, -222)</td><td>7F</td><td>UNJXGJ-3</td></tr>
+  <tr><td>信息、计算机学院综合楼</td><td>(275, -278)</td><td>7F</td><td>UNJXGJ-2</td></tr>
+  <tr><td>理学院综合楼</td><td>(443, -278)</td><td>7F</td><td>JXGJ-6</td></tr>
+  <tr><td>专业实验中心北/南楼</td><td>(467, -139) / (467, -222)</td><td>6F</td><td>SYGJ-2 / SYGJ-1</td></tr>
+  <tr><td>科创实训楼 A 栋西/东楼（工训中心）</td><td>(91, 332) / (199, 333)</td><td>4F</td><td>GJGJ-2-1/2</td></tr>
+  <tr><td>新科技大楼</td><td>(295, 355)</td><td><b>11F</b></td><td>2024 封顶，5.5 万㎡</td></tr>
+  <tr><td>建设学院教学楼/实验楼/办公楼</td><td>(510,-155)/(515,-260)/(520,-310)</td><td>2/2/6F</td><td><span class="tag warn">待核实</span></td></tr>
+  <tr><td>科研综合楼</td><td>(610, -120) 附近</td><td>4F</td><td>规划中</td></tr>
+</table>
+
+<h3>5.4 体育运动区</h3>
+<table>
+  <tr><th>建筑</th><th>坐标</th><th>层</th><th>备注</th></tr>
+  <tr><td><b>多功能体育馆</b></td><td>(-599, 325)</td><td>4F</td><td>92×113m 大跨；承办过大运会</td></tr>
+  <tr><td><b>标准田径场</b></td><td>(-425, 259)</td><td>—</td><td>400m 跑道+足球场；看台 (-509,294) 2F、连廊 (-506,130)</td></tr>
+  <tr><td>游泳中心</td><td>(-589, 196)</td><td>2F</td><td>含室内泳池</td></tr>
+  <tr><td><b>板球比赛场</b></td><td>(-967, 137)</td><td>—</td><td>圆形场地（国际比赛场）；板球馆 3F</td></tr>
+  <tr><td>灯光网球场 / 排球场 / 篮球场 A/B 区</td><td>体育盆地一带</td><td>—</td><td><span class="tag warn">待核实</span></td></tr>
+</table>
+
+<h3>5.5 宿舍生活区</h3>
+<table>
+  <tr><th>建筑</th><th>坐标</th><th>层</th><th>备注</th></tr>
+  <tr><td>学生宿舍 1-14#（东区一~十四栋）</td><td>(-370…+300, +430…+680) 两排</td><td>7F</td><td>首层架空</td></tr>
+  <tr><td>研究生宿舍 10-16#</td><td>(-1300…-700, +640…+780)</td><td>7F</td><td>首层架空</td></tr>
+  <tr><td>本科生宿舍 1-9#</td><td>(-1100…-700, +450…+760)</td><td>7F</td><td>首层架空</td></tr>
+  <tr><td>第一饭堂</td><td>(16, 685)</td><td>2F</td><td>88×63m</td></tr>
+  <tr><td>第二饭堂（东区学生食堂）</td><td>(-273, 497)</td><td>2F</td><td>92×89m</td></tr>
+  <tr><td>研究生食堂 / 本科生食堂</td><td>(-1231, 545) / (-788, 502)</td><td>2F</td><td>西区</td></tr>
+  <tr><td>教师公寓 A-F / 高级专家公寓</td><td>西区及北缘散布</td><td>8-11F</td><td><span class="tag warn">待核实</span></td></tr>
+</table>
+
+<h2>6. 校门与出入口</h2>
+<table>
+  <tr><th>名称</th><th>坐标</th><th>说明</th></tr>
+  <tr><td><b>南出入口（正校门/南门）</b></td><td>(184, -529)</td><td>外环西路侧；<b>FPS 起步点</b></td></tr>
+  <tr><td>西北校门</td><td>(-996, 272)</td><td>体育区西侧</td></tr>
+  <tr><td>西区北门</td><td>(-834, 775)</td><td>西区宿舍北</td></tr>
+  <tr><td>东出入口</td><td>(547, 154)</td><td>教学区东</td></tr>
+  <tr><td>东北出入口</td><td>(132, 401)</td><td>东区宿舍东北</td></tr>
+</table>
+
+<h2>7. 主干道路网</h2>
+<table>
+  <tr><th>道路</th><th>等级</th><th>走向</th><th>宽度<span class="tag warn">待核实</span></th></tr>
+  <tr><td>大学城外环西路</td><td>主干</td><td>校区南/西侧边界，经校门</td><td>30m</td></tr>
+  <tr><td>大学城中环西路</td><td>主干</td><td><b>斜穿校区</b>，分割教学区与宿舍区</td><td>24m</td></tr>
+  <tr><td>大学城广工一路/二路</td><td>次干/支路</td><td>东区联络 / 西区</td><td>16m / 12m</td></tr>
+  <tr><td>知行大道</td><td>校内主路</td><td>东西向 Y≈+85，图书馆北侧</td><td>12m</td></tr>
+  <tr><td>求是路 / 明德路</td><td>校内主路</td><td>南北向 X≈+245 / +378（教学区西/东缘）</td><td>10m</td></tr>
+  <tr><td>环教北/南/东/西路</td><td>校内环路</td><td>环绕教学科研区</td><td>10m</td></tr>
+  <tr><td>东苑*/西苑* 各路</td><td>生活路</td><td>东西区宿舍网格</td><td>7m</td></tr>
+</table>
+<div class="note">场景路网直接由 <b>OSM 真实中心线</b>生成（392 段），走向为实测值；完整路名见 <code>data/road_names.txt</code>。</div>
+
+<h2>8. 已知存疑项（不瞎编，先占位）</h2>
+<table>
+  <tr><th>#</th><th>存疑项</th><th>当前处理</th></tr>
+  <tr><td>1</td><td>OSM「行政楼」位于西区，与官方规划图不符</td><td>以规划图「校行政办公楼 (122,-369)」为准，OSM 疑误标</td></tr>
+  <tr><td>2</td><td>图书馆层数 规划 8F vs OSM 6F</td><td>取 8F（规划图）</td></tr>
+  <tr><td>3</td><td>田径场跑道朝向/精确尺寸、球场片数</td><td>阶段5 用卫星图细化</td></tr>
+  <tr><td>4</td><td>各楼精确高度</td><td>层×3.5m 占位；OSM 给 height 的用实测值</td></tr>
+  <tr><td>5</td><td>道路宽度</td><td>按等级估算；阶段2 对照街景</td></tr>
+  <tr><td>6</td><td>建筑立面风格/色彩</td><td>阶段2-4 精模时逐栋对照街景（描述性资料：图书馆褐色方形、教学楼灰绿、宿舍彩色）</td></tr>
+</table>
+
+<h2>9. 阶段规划</h2>
+<table>
+  <tr><th>阶段</th><th>内容</th><th>状态</th></tr>
+  <tr><td>1 基础</td><td>真实 DEM 地形 + 真实路网 + 碰撞体 + FPS 漫游 + 占位体块</td><td><b>已完成</b>（本轮含 DEM/名称核对升级）</td></tr>
+  <tr><td>2</td><td>图书馆 + 行政楼精模（含综合楼/大讲堂）</td><td><b>已完成</b>（工大魔方凹凸立面/金色题字/入口台阶/行政楼带窗）</td></tr>
+  <tr><td>3</td><td>教学楼群精模</td><td><b>已完成</b>（类型化立面：带窗+竖肋+阶梯高度）</td></tr>
+  <tr><td>4</td><td>宿舍 + 饭堂 + 体育馆</td><td><b>已完成</b>（宿舍首层架空/彩色分区，饭堂大玻璃，体育馆大跨弧面）</td></tr>
+  <tr><td>5</td><td>田径场 + 球场</td><td>—</td></tr>
+  <tr><td>6</td><td>绿化 + 路灯 + 校园小品</td><td>进行中（3452 棵树+建筑散水已完成；路灯/小品待做）</td></tr>
+  <tr><td>7</td><td>LOD 优化 + 导出</td><td>—</td></tr>
+</table>
+
+<footer>
+  广东工业大学大学城校区 1:1 开放世界项目 · 阶段1 布局调研报告 · 2026-09-30<br>
+  数据源：广州市规划和自然资源局 2024 批后公布 / OpenStreetMap (ODbL) / AWS Terrarium DEM / 广工官网
+</footer>
+</div>
+</body>
+</html>
